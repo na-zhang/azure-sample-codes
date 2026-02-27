@@ -1,0 +1,26 @@
+{
+  "self": "https://westus2.api.cognitive.microsoft.com/speechtotext/v3.1/transcriptions/0147b4d1-19ea-46e1-8483-e313f29de408",
+  "displayName": "BatchASR Demo",
+  "locale": "ar-SA",
+  "createdDateTime": "2026-01-14T10:27:12Z",
+  "lastActionDateTime": "2026-01-14T10:29:11Z",
+  "status": "Succeeded",
+  "model": {
+    "self": "https://westus2.api.cognitive.microsoft.com/speechtotext/v3.1/models/base/5386d795-ea8a-40ae-ad82-6a9c9ff8162e"
+  },
+  "links": {
+    "files": "https://westus2.api.cognitive.microsoft.com/speechtotext/v3.1/transcriptions/0147b4d1-19ea-46e1-8483-e313f29de408/files"
+  },
+  "properties": {
+    "diarizationEnabled": false,
+    "wordLevelTimestampsEnabled": false,
+    "displayFormWordLevelTimestampsEnabled": false,
+    "channels": [
+      0,
+      1
+    ],
+    "punctuationMode": "DictatedAndAutomatic",
+    "profanityFilterMode": "Masked",
+    "duration": "PT5M18S"
+  }
+}

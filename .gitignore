@@ -1,0 +1,27 @@
+# Hidden folders and files (all dotfiles/dotfolders)
+.*
+!.gitignore
+
+# Confidential files
+.env
+*.pem
+key/
+
+# Archive folder
+z_archive/
+
+# Git repositories pulled from elsewhere
+copilot-metrics-viewer/
+
+# Common sensitive patterns
+*secret*
+*password*
+*credential*
+*.key
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~

@@ -1,0 +1,6 @@
+# Unified OpenAI Python SDK (>=1.0.0) supports Azure via AzureOpenAI/azure_endpoint parameters.
+# NOTE: Older samples used 'from azure.openai import OpenAI' which required the legacy azure-ai-openai package.
+#       This project uses 'from openai import AzureOpenAI' so only the 'openai' package is needed.
+openai>=1.0.0
+python-dotenv>=1.0.0
+Pillow>=10.0.0

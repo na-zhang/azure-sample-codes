@@ -1,0 +1,156 @@
+{
+  "audio_file": "/home/zhangna/speech/51monkey_passion.m4a",
+  "language": "en-US",
+  "duration_ms": 16000,
+  "chunk_seconds": 45.0,
+  "text": "Hello everyone, today I want to share a wonderful word. Passion. Passion means strong enthusiasm or love for something you do.",
+  "words": [
+    {
+      "text": "hello",
+      "start_ms": 630,
+      "end_ms": 950,
+      "duration_ms": 320,
+      "confidence": 0.89507914
+    },
+    {
+      "text": "everyone",
+      "start_ms": 950,
+      "end_ms": 1830,
+      "duration_ms": 880,
+      "confidence": 0.80346435
+    },
+    {
+      "text": "today",
+      "start_ms": 1830,
+      "end_ms": 2430,
+      "duration_ms": 600,
+      "confidence": 0.8984742
+    },
+    {
+      "text": "i",
+      "start_ms": 2430,
+      "end_ms": 2470,
+      "duration_ms": 40,
+      "confidence": 0.896615
+    },
+    {
+      "text": "want",
+      "start_ms": 2470,
+      "end_ms": 2710,
+      "duration_ms": 240,
+      "confidence": 0.9062963
+    },
+    {
+      "text": "to",
+      "start_ms": 2710,
+      "end_ms": 2830,
+      "duration_ms": 120,
+      "confidence": 0.90390974
+    },
+    {
+      "text": "share",
+      "start_ms": 2830,
+      "end_ms": 3230,
+      "duration_ms": 400,
+      "confidence": 0.9235619
+    },
+    {
+      "text": "a",
+      "start_ms": 3230,
+      "end_ms": 3270,
+      "duration_ms": 40,
+      "confidence": 0.8958579
+    },
+    {
+      "text": "wonderful",
+      "start_ms": 3270,
+      "end_ms": 3790,
+      "duration_ms": 520,
+      "confidence": 0.87614554
+    },
+    {
+      "text": "word",
+      "start_ms": 3790,
+      "end_ms": 4430,
+      "duration_ms": 640,
+      "confidence": 0.7340877
+    },
+    {
+      "text": "passion",
+      "start_ms": 5350,
+      "end_ms": 6310,
+      "duration_ms": 960,
+      "confidence": 0.5433214
+    },
+    {
+      "text": "passion",
+      "start_ms": 8720,
+      "end_ms": 9560,
+      "duration_ms": 840,
+      "confidence": 0.04988404
+    },
+    {
+      "text": "means",
+      "start_ms": 9560,
+      "end_ms": 9800,
+      "duration_ms": 240,
+      "confidence": 0.66606545
+    },
+    {
+      "text": "strong",
+      "start_ms": 9800,
+      "end_ms": 10600,
+      "duration_ms": 800,
+      "confidence": 0.59772366
+    },
+    {
+      "text": "enthusiasm",
+      "start_ms": 10600,
+      "end_ms": 11720,
+      "duration_ms": 1120,
+      "confidence": 0.6697871
+    },
+    {
+      "text": "or",
+      "start_ms": 11720,
+      "end_ms": 12000,
+      "duration_ms": 280,
+      "confidence": 0.9054996
+    },
+    {
+      "text": "love",
+      "start_ms": 12000,
+      "end_ms": 12760,
+      "duration_ms": 760,
+      "confidence": 0.8088309
+    },
+    {
+      "text": "for",
+      "start_ms": 12800,
+      "end_ms": 13040,
+      "duration_ms": 240,
+      "confidence": 0.7684635
+    },
+    {
+      "text": "something",
+      "start_ms": 13040,
+      "end_ms": 13560,
+      "duration_ms": 520,
+      "confidence": 0.9279213
+    },
+    {
+      "text": "you",
+      "start_ms": 13560,
+      "end_ms": 13760,
+      "duration_ms": 200,
+      "confidence": 0.91857994
+    },
+    {
+      "text": "do",
+      "start_ms": 13760,
+      "end_ms": 14400,
+      "duration_ms": 640,
+      "confidence": 0.9296593
+    }
+  ]
+}

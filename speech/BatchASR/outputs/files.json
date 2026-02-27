@@ -1,0 +1,26 @@
+[
+  {
+    "self": "https://westus2.api.cognitive.microsoft.com/speechtotext/v3.1/transcriptions/0147b4d1-19ea-46e1-8483-e313f29de408/files/e8972027-2066-4cf9-a97a-b36bde80e4f7",
+    "name": "contenturl_0.json",
+    "kind": "Transcription",
+    "links": {
+      "contentUrl": "https://spsvcprodwus2.blob.core.windows.net/bestor-acc02701-cb45-42dc-9d32-2843911017ca/TranscriptionData/0147b4d1-19ea-46e1-8483-e313f29de408_0_0.json?skoid=fafbfac3-5958-482d-b9b0-50759c329790&sktid=33e01921-4d64-4f8c-a055-5bdaffd5e33d&skt=2026-01-14T10%3A24%3A17Z&ske=2026-01-19T10%3A29%3A17Z&sks=b&skv=2021-08-06&sv=2025-01-05&st=2026-01-14T10%3A24%3A17Z&se=2026-01-14T22%3A29%3A17Z&sr=b&sp=rl&sig=N7DB2g4dgWESttjqojjkI26JTm6lLVtrch3LyMIQuUg%3D"
+    },
+    "properties": {
+      "size": 219405
+    },
+    "createdDateTime": "2026-01-14T10:29:11Z"
+  },
+  {
+    "self": "https://westus2.api.cognitive.microsoft.com/speechtotext/v3.1/transcriptions/0147b4d1-19ea-46e1-8483-e313f29de408/files/b7358d6c-201c-4db1-b992-90c78f7089f5",
+    "name": "report.json",
+    "kind": "TranscriptionReport",
+    "links": {
+      "contentUrl": "https://spsvcprodwus2.blob.core.windows.net/bestor-acc02701-cb45-42dc-9d32-2843911017ca/TranscriptionData/0147b4d1-19ea-46e1-8483-e313f29de408_report.json?skoid=fafbfac3-5958-482d-b9b0-50759c329790&sktid=33e01921-4d64-4f8c-a055-5bdaffd5e33d&skt=2026-01-14T10%3A24%3A17Z&ske=2026-01-19T10%3A29%3A17Z&sks=b&skv=2021-08-06&sv=2025-01-05&st=2026-01-14T10%3A24%3A17Z&se=2026-01-14T22%3A29%3A17Z&sr=b&sp=rl&sig=r6Mdxu%2FC22rp1sgcQeX9Hh3xXtoCjiac9viW%2B9JpZ9o%3D"
+    },
+    "properties": {
+      "size": 375
+    },
+    "createdDateTime": "2026-01-14T10:29:11Z"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "successfulTranscriptionsCount": 1,
+  "failedTranscriptionsCount": 0,
+  "details": [
+    {
+      "source": "http://pd-fscall-record.oss-cn-hongkong.aliyuncs.com/2026-01-14/fszd-f1ef496d-b995-4d5b-9b75-56ba3f608421.wav?OSSAccessKeyId=LTAI5t8sBUhKT5YzXBHvmGGq&Expires=1768390067&Signature=9kF2MrN9tFZbyGJ%2FOdJ2gwT09qs%3D",
+      "status": "Succeeded"
+    }
+  ]
+}

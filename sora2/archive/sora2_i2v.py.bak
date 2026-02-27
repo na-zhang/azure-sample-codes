@@ -1,0 +1,204 @@
+import os
+import sys
+import time
+import requests
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
+
+endpoint = os.environ['AZURE_OPENAI_ENDPOINT']
+api_key = os.environ['AZURE_OPENAI_API_KEY']
+
+# API 基础 URL
+base_url = f"{endpoint}/openai/v1"
+
+# 请求头
+headers = {
+    "Authorization": f"Bearer {api_key}",
+}
+
+# 图片文件路径
+image_path = Path("./video/cartoon_libai01_resize.png")
+
+# 检查文件是否存在
+if not image_path.exists():
+    print(f"❌ 图片文件不存在: {image_path}")
+    sys.exit(1)
+
+print("开始创建视频...")
+
+# 步骤 1: 创建视频生成任务
+create_url = f"{base_url}/videos"
+
+# 准备 multipart/form-data 数据
+files = {
+    'input_reference': (image_path.name, open(image_path, 'rb'), 'image/png')
+}
+
+data = {
+    'model': 'sora-2',
+#     'prompt': '''-Subject: Use the uploaded image for character appearance. Keep the same face, clothing style, and overall body proportion.
+
+# -Background: A bright, modern classroom with large sunlit windows, whiteboards covered in colorful notes, and shelves of books.
+
+# -Action: The character stands confidently at the front of the classroom, looking directly into the camera. With engaging gestures and a warm smile, the character begins to explain the word "passion" with enthusiasm, sometimes writing the word "passion" on the board, and showing expressive body language to reinforce the meaning.
+
+# -Style: Use the uploaded image for visual style — Match its lighting, color tone, texture, and atmosphere.
+
+# -Shot: Medium close-up on the character; slight camera dolly inward to emphasize engagement; occasional quick cuts to the board and the character's hand gestures.
+
+# -Camera Movement: Start with a steady shot, slowly dolly in for focus; subtle handheld movement to create a dynamic, lively atmosphere.
+
+# -Composition: Character centered in the frame, with classroom elements slightly blurred in the background, drawing attention to facial expressions and gestures; word "passion" clearly visible when written.
+
+# -Lighting & Palette: Natural soft light flooding from windows, with warm highlights on the character; colorful, inviting palette dominated by pastel and light hues.
+
+# -Atmosphere: Uplifting, energetic, and inspiring — conveys curiosity, excitement, and the joy of learning.
+
+# -Audio: Bright, motivational background music at low volume; faint classroom ambience (children's laughter, turning pages); crisp, energetic spoken voice-over; marker-on-board sound when writing.
+
+# -Voice Text: (Spoken energetically, with clear articulation and smiling tone, speak exactly same words without any changes)
+# "Passion means strong enthusiasm or love for something you do.'"
+
+# -Constraints: No dark, scary, violent, or inappropriate scenes. No negative emotion, conflict, or unsafe gestures.
+
+# -Note: Include spoken voice-over (clear monologue), sound effects, and background music. Maintain an upbeat, inspirational mood; smooth transitions between gesture and writing on the board for audience engagement.''',
+    
+    # 'prompt': '电影级场景，防暴车高速奔跑在沙漠中，后方熊熊烈火，画面充满紧张和动感。采用广角镜头起始，缓慢推近至车辆正面，随后跟随镜头环绕车身，展现火焰与沙尘的细节。光影强烈对比，暖色调火焰与冷色调沙漠形成冲突，画面颗粒感略显粗犷，营造末世氛围。运动镜头平滑，带有电影质感，景深明显，背景虚化，焦点始终锁定车辆',
+    'prompt': '''以图片中的李白为主角，创作一段中国古典韵味的动画视频，展现诗句“朝辞白帝彩云间，千里江陵一日还。两岸猿声啼不住，轻舟已过万重山。” 
+                整体风格国风唯美,轻舟泛在江上缓缓地行进。视频包含远景与近景切换，画面同步显示对应诗词，确保4句诗词完整的朗诵，配合低沉男性声音。背景音乐选用古风悠扬的乐曲，整体氛围豪迈洒脱、诗意盎然。''',   
+    'size': '1280x720',
+    # 'size': '720x1280',
+    'seconds': '12'
+}
+
+try:
+    # 发送创建请求
+    response = requests.post(create_url, headers=headers, files=files, data=data)
+    
+    if response.status_code != 200:
+        print(f"❌ 创建视频失败: {response.status_code}")
+        print(f"响应内容: {response.text}")
+        sys.exit(1)
+    
+    video_data = response.json()
+    video_id = video_data.get('id')
+    
+    print(f"✅ 视频创建成功: {video_id}")
+    print(f"初始状态: {video_data.get('status')}")
+    
+    # 步骤 2: 轮询视频状态
+    retrieve_url = f"{base_url}/videos/{video_id}"
+    
+    status = video_data.get('status')
+    poll_count = 0
+    was_queued = False
+    
+    while status in ("in_progress", "queued"):
+        poll_count += 1
+        
+        # 获取视频状态
+        response = requests.get(retrieve_url, headers=headers)
+        
+        if response.status_code == 200:
+            video_data = response.json()
+            status = video_data.get('status')
+            
+            if status == "queued":
+                # 排队状态：只显示等待动画
+                spinner = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏']
+                spin_char = spinner[poll_count % len(spinner)]
+                sys.stdout.write(f"\r⏸️  排队中 {spin_char} (已等待 {poll_count * 5} 秒)")
+                sys.stdout.flush()
+                was_queued = True
+                
+            elif status == "in_progress":
+                # 如果之前是排队状态，先换行
+                if was_queued:
+                    sys.stdout.write("\n")
+                    was_queued = False
+                
+                # 处理中状态：只显示等待动画，不显示百分比
+                spinner = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏']
+                spin_char = spinner[poll_count % len(spinner)]
+                sys.stdout.write(f"\r⏳ 处理中 {spin_char}")
+                sys.stdout.flush()
+        else:
+            print(f"\n❌ 获取状态失败: {response.status_code}")
+            print(f"响应: {response.text}")
+            break
+        
+        # 等待时间，可以根据状态调整
+        if status == "queued":
+            time.sleep(5)  # 排队时等待时间长一些
+        else:
+            time.sleep(2)  # 处理中时更频繁检查
+    
+    # 移动到下一行
+    sys.stdout.write("\n")
+    
+    # 检查最终状态
+    if status == "completed":
+        print(f"✅ 视频生成完成!")
+        print(f"视频尺寸: {video_data.get('size')}")
+        print(f"视频时长: {video_data.get('seconds')}秒")
+        
+        # 步骤 3: 下载视频内容
+        print("\n开始下载视频...")
+        download_url = f"{base_url}/videos/{video_id}/content"
+        
+        response = requests.get(download_url, headers=headers, stream=True)
+        
+        if response.status_code == 200:
+            output_file = f"./{video_id}.mp4"
+            total_size = int(response.headers.get('content-length', 0))
+            downloaded = 0
+            
+            with open(output_file, 'wb') as f:
+                for chunk in response.iter_content(chunk_size=8192):
+                    if chunk:
+                        f.write(chunk)
+                        downloaded += len(chunk)
+                        
+                        if total_size > 0:
+                            download_progress = (downloaded / total_size) * 100
+                            mb_downloaded = downloaded / (1024*1024)
+                            mb_total = total_size / (1024*1024)
+                            sys.stdout.write(f"\r下载进度: {download_progress:.1f}% ({mb_downloaded:.2f}/{mb_total:.2f} MB)")
+                            sys.stdout.flush()
+                        else:
+                            sys.stdout.write(f"\r已下载: {downloaded / (1024*1024):.2f} MB")
+                            sys.stdout.flush()
+            
+            print(f"\n✅ 视频已保存: {output_file}")
+            print(f"📦 文件大小: {downloaded / (1024*1024):.2f} MB")
+        else:
+            print(f"❌ 下载失败: {response.status_code}")
+            print(f"响应内容: {response.text}")
+    
+    elif status == "failed":
+        error_msg = video_data.get('error', '未知错误')
+        print(f"❌ 视频生成失败: {error_msg}")
+        print(f"完整响应: {video_data}")
+    else:
+        print(f"⚠️  意外的状态: {status}")
+        print(f"完整响应: {video_data}")
+
+except KeyboardInterrupt:
+    print("\n\n⚠️  用户中断")
+    if 'video_id' in locals():
+        print(f"视频 ID: {video_id}")
+        print(f"你可以稍后使用此 ID 检查状态或下载视频")
+    
+except Exception as e:
+    print(f"\n❌ 发生错误: {str(e)}")
+    import traceback
+    traceback.print_exc()
+
+finally:
+    # 关闭文件句柄
+    if 'files' in locals():
+        for f in files.values():
+            if hasattr(f[1], 'close'):
+                f[1].close()
