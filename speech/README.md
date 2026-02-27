@@ -29,7 +29,7 @@ cd PersonalVoice
 
 ---
 
-### 📁 51talk/
+### 📁 en-learning-sample/
 **Text-to-Speech demos and experiments**
 
 Various TTS demos and testing scripts.
