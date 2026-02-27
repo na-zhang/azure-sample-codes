@@ -90,7 +90,7 @@ Make sure to configure your own credentials before running the samples.
     ├── TTS/               # Text-to-speech
     ├── PersonalVoice/     # Custom voice creation
     ├── BatchASR/          # Batch transcription
-    └── 51talk/            # Speech-related utilities
+    └── en-learning-sample/  # English learning speech samples
 ```
 
 ## Contributing
